@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cohesive Devices - Form Two English | Tanzanian Syllabus</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --primary-light: #2980b9;
+            --secondary: #e67e22;
+            --accent: #27ae60;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5d6d7e;
+            --border: #d5dbdf;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.15);
+            --gradient: linear-gradient(135deg, #1a5276 0%, #2980b9 50%, #1a6d8a 100%);
+            --gradient-warm: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+            --gradient-green: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+            background: #eef2f7;
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient);
+            color: #fff;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(26, 82, 118, 0.3);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            backdrop-filter: blur(4px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+        .header .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        .badge-tz {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge-tz .flag {
+            font-size: 1.3rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 28px 20px 50px;
+        }
+
+        /* Intro Section */
+        .intro-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 34px;
+            margin-bottom: 28px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+        .intro-card::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(230, 126, 34, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .intro-card h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .intro-card .definition {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+        .intro-card .swahili-note {
+            display: inline-block;
+            margin-top: 10px;
+            background: #fef9f3;
+            border: 1px solid #f0d9b5;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-style: italic;
+            color: #8b6914;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Cards */
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 32px 0 16px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon {
+            font-size: 1.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+            border-color: #d5dbdf;
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card h3 .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .dot-blue {
+            background: #2980b9;
+        }
+        .dot-orange {
+            background: #e67e22;
+        }
+        .dot-green {
+            background: #27ae60;
+        }
+        .dot-purple {
+            background: #8e44ad;
+        }
+        .dot-red {
+            background: #c0392b;
+        }
+        .dot-teal {
+            background: #16a085;
+        }
+
+        .card .examples {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+        .card .examples span {
+            display: inline-block;
+            background: #f0f4f8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin: 3px 4px;
+            font-weight: 500;
+            color: #1a5276;
+            font-size: 0.9rem;
+            border: 1px solid #e1e8f0;
+        }
+        .card .sw-example {
+            font-style: italic;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+
+        /* Highlight card */
+        .card.highlight {
+            background: #fefdf8;
+            border-left: 5px solid var(--secondary);
+        }
+        .card.highlight-blue {
+            background: #f8fafe;
+            border-left: 5px solid var(--primary-light);
+        }
+
+        /* Table */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        table thead {
+            background: var(--gradient);
+            color: #fff;
+        }
+        table th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+        table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid #eef1f5;
+            font-size: 0.93rem;
+        }
+        table tbody tr {
+            transition: var(--transition);
+        }
+        table tbody tr:hover {
+            background: #f8fafc;
+        }
+        table tbody tr:nth-child(even) {
+            background: #fafbfc;
+        }
+        table tbody tr:nth-child(even):hover {
+            background: #f0f4f8;
+        }
+        .tag {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+        .tag-conjunction {
+            background: #eaf2f8;
+            color: #1a5276;
+        }
+        .tag-pronoun {
+            background: #fef5e7;
+            color: #b8730a;
+        }
+        .tag-transition {
+            background: #eafaf1;
+            color: #1e6e3e;
+        }
+        .tag-lexical {
+            background: #f4ecf7;
+            color: #6c3483;
+        }
+
+        /* Practice Section */
+        .practice-section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px 34px;
+            margin-top: 32px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--accent);
+        }
+        .practice-section h2 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+        .practice-section .instructions {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .exercise {
+            background: #f9fafb;
+            border-radius: var(--radius-sm);
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            border: 1px solid #eef1f5;
+        }
+        .exercise p {
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        .exercise .blank {
+            display: inline-block;
+            min-width: 90px;
+            border-bottom: 2px dashed #2980b9;
+            margin: 0 6px;
+            padding: 2px 8px;
+            color: #2980b9;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        .exercise .blank:hover {
+            background: #eaf4fb;
+            border-radius: 4px;
+        }
+        .exercise .blank.filled {
+            border-bottom-style: solid;
+            border-bottom-color: #27ae60;
+            color: #27ae60;
+            background: #eafaf1;
+            border-radius: 4px;
+        }
+        .exercise .blank.wrong {
+            border-bottom-color: #e74c3c;
+            color: #e74c3c;
+            background: #fdedec;
+        }
+        .options-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .option-btn {
+            padding: 8px 16px;
+            border: 2px solid #d5dbdf;
+            background: #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            color: var(--text);
+            user-select: none;
+        }
+        .option-btn:hover {
+            border-color: #2980b9;
+            background: #eaf4fb;
+            color: #1a5276;
+        }
+        .option-btn.selected {
+            background: #2980b9;
+            color: #fff;
+            border-color: #2980b9;
+        }
+        .option-btn.correct {
+            background: #27ae60;
+            color: #fff;
+            border-color: #27ae60;
+        }
+        .option-btn.incorrect {
+            background: #e74c3c;
+            color: #fff;
+            border-color: #e74c3c;
+        }
+        .feedback {
+            font-size: 0.9rem;
+            margin-top: 8px;
+            font-weight: 600;
+            min-height: 20px;
+        }
+        .feedback.correct-fb {
+            color: #27ae60;
+        }
+        .feedback.wrong-fb {
+            color: #e74c3c;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(26, 82, 118, 0.3);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 6px 20px rgba(26, 82, 118, 0.45);
+            transform: translateY(-2px);
+        }
+        .btn-reset {
+            background: #fff;
+            color: var(--text);
+            border: 2px solid #d5dbdf;
+            margin-left: 10px;
+        }
+        .btn-reset:hover {
+            background: #f5f6f8;
+            border-color: #b0b8c0;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #95a5a6;
+            font-size: 0.85rem;
+            border-top: 1px solid #eef1f5;
+            margin-top: 40px;
+        }
+        .footer strong {
+            color: #1a5276;
+        }
+
+        /* Summary box */
+        .summary-box {
+            background: #f0f7fb;
+            border-radius: var(--radius);
+            padding: 22px 26px;
+            margin: 24px 0;
+            border: 2px dashed #b8d4e8;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+        .summary-box .icon-large {
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        .summary-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #1a5276;
+        }
+        .summary-box p strong {
+            color: #0d3b5c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+                padding: 14px 16px;
+            }
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            .intro-card,
+            .practice-section {
+                padding: 20px 18px;
+            }
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            table {
+                font-size: 0.8rem;
+            }
+            table th,
+            table td {
+                padding: 8px 10px;
+            }
+            .btn-reset {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header {
+                position: static;
+            }
+            body {
+                background: #fff;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+            }
+            .btn,
+            .options-row,
+            .feedback {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <div class="header-icon">🔗</div>
+                <div>
+                    <h1>Cohesive Devices</h1>
+                    <div class="subtitle">Form Two English Language</div>
+                </div>
+            </div>
+            <div class="badge-tz">
+                <span class="flag">🇹🇿</span> Tanzania Syllabus
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Introduction -->
+        <div class="intro-card">
+            <h2>📘 What Are Cohesive Devices?</h2>
+            <p class="definition">
+                <strong>Cohesive devices</strong> are words or phrases that <em>connect ideas, sentences, and paragraphs</em> together in a text. They help writing flow smoothly and make it easier for the reader to follow the writer's thoughts. Without cohesive devices, writing becomes <strong>choppy, disconnected, and difficult to understand.</strong>
+            </p>
+            <p class="swahili-note">
+                🇹🇿 <strong>Kiswahili:</strong> Viunganishi au vifaa vya mshikamano — maneno yanayounganisha sentensi na aya ili kufanya maandishi yawe na mtiririko mzuri.
+            </p>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+            <span class="icon-large">💡</span>
+            <p>
+                <strong>Kumbuka (Remember):</strong> In Form Two, you are expected to <strong>identify</strong> and <strong>use</strong> cohesive devices correctly in both written and spoken English. Mastery of these devices will improve your composition writing, comprehension, and overall communication skills.
+            </p>
+        </div>
+
+        <!-- Types of Cohesive Devices -->
+        <div class="section-title">
+            <span class="icon">📋</span> Types of Cohesive Devices
+        </div>
+
+        <!-- Grid: 4 main types -->
+        <div class="grid-2">
+            <!-- 1. Conjunctions -->
+            <div class="card highlight-blue">
+                <h3><span class="dot dot-blue"></span> 1. Conjunctions (Viunganishi)</h3>
+                <p>Words that join clauses, phrases, or words together.</p>
+                <div class="examples">
+                    <strong>Coordinating:</strong>
+                    <span>and</span><span>but</span><span>or</span><span>so</span><span>yet</span><span>nor</span><span>for</span>
+                    <br><strong>Subordinating:</strong>
+                    <span>because</span><span>although</span><span>since</span><span>while</span><span>if</span><span>when</span><span>unless</span><span>after</span><span>before</span>
+                    <br><strong>Correlative:</strong>
+                    <span>either...or</span><span>neither...nor</span><span>both...and</span><span>not only...but also</span>
+                </div>
+                <p class="sw-example">Mfano: "I was tired <strong>but</strong> I finished my homework."</p>
+            </div>
+
+            <!-- 2. Pronouns & Reference -->
+            <div class="card highlight">
+                <h3><span class="dot dot-orange"></span> 2. Pronouns & Reference Words</h3>
+                <p>Words that refer back to something already mentioned (anaphora) or forward to something yet to come (cataphora).</p>
+                <div class="examples">
+                    <strong>Personal Pronouns:</strong>
+                    <span>he</span><span>she</span><span>it</span><span>they</span><span>him</span><span>her</span><span>them</span>
+                    <br><strong>Demonstratives:</strong>
+                    <span>this</span><span>that</span><span>these</span><span>those</span>
+                    <br><strong>Others:</strong>
+                    <span>the former</span><span>the latter</span><span>such</span>
+                </div>
+                <p class="sw-example">Mfano: "Juma is a good student. <strong>He</strong> always scores high marks."</p>
+            </div>
+
+            <!-- 3. Transition Words -->
+            <div class="card">
+                <h3><span class="dot dot-green"></span> 3. Transition Words & Phrases</h3>
+                <p>Words or phrases that show the relationship between ideas and guide the reader through the text.</p>
+                <div class="examples">
+                    <strong>Addition:</strong> <span>furthermore</span><span>moreover</span><span>in addition</span><span>also</span>
+                    <br><strong>Contrast:</strong> <span>however</span><span>on the other hand</span><span>nevertheless</span><span>conversely</span>
+                    <br><strong>Cause/Effect:</strong> <span>therefore</span><span>consequently</span><span>as a result</span><span>thus</span>
+                    <br><strong>Sequence:</strong> <span>firstly</span><span>secondly</span><span>finally</span><span>next</span><span>then</span>
+                    <br><strong>Example:</strong> <span>for instance</span><span>for example</span><span>such as</span>
+                    <br><strong>Conclusion:</strong> <span>in conclusion</span><span>to sum up</span><span>overall</span><span>in summary</span>
+                </div>
+                <p class="sw-example">Mfano: "<strong>Firstly</strong>, we visited the museum. <strong>Then</strong>, we went to the park."</p>
+            </div>
+
+            <!-- 4. Lexical Cohesion -->
+            <div class="card">
+                <h3><span class="dot dot-purple"></span> 4. Lexical Cohesion</h3>
+                <p>Using vocabulary to create connections — through repetition, synonyms, antonyms, and related words.</p>
+                <div class="examples">
+                    <strong>Repetition:</strong> repeating key words
+                    <br><strong>Synonyms:</strong> <span>happy/joyful</span><span>big/large</span><span>fast/quick</span>
+                    <br><strong>Antonyms:</strong> <span>hot/cold</span><span>light/dark</span><span>love/hate</span>
+                    <br><strong>Hyponyms:</strong> <span>dog → animal</span><span>rose → flower</span>
+                    <br><strong>Collocations:</strong> <span>make a decision</span><span>heavy rain</span><span>fast food</span>
+                </div>
+                <p class="sw-example">Mfano: "The <strong>car</strong> was old. The <strong>vehicle</strong> needed repairs." (synonym)</p>
+            </div>
+        </div>
+
+        <!-- 5. Substitution & Ellipsis -->
+        <div class="grid-2">
+            <div class="card">
+                <h3><span class="dot dot-red"></span> 5. Substitution</h3>
+                <p>Replacing a word or phrase with another to avoid repetition.</p>
+                <div class="examples">
+                    <span>one / ones</span>
+                    <span>do / does / did</span>
+                    <span>so / not</span>
+                    <span>the same</span>
+                </div>
+                <p style="margin-top:8px;">📌 "I don't have a pen. Can I borrow <strong>one</strong>?" (one = a pen)</p>
+                <p>📌 "She asked me to help, and I <strong>did</strong>." (did = helped)</p>
+            </div>
+            <div class="card">
+                <h3><span class="dot dot-teal"></span> 6. Ellipsis (Omission)</h3>
+                <p>Leaving out words that are understood from the context.</p>
+                <div class="examples">
+                    <span>Omission of subject</span>
+                    <span>Omission of verb</span>
+                    <span>Omission of clause</span>
+                </div>
+                <p style="margin-top:8px;">📌 "She likes coffee and [she likes] tea." (omitted words in brackets)</p>
+                <p>📌 "I can play guitar, and my sister can [play guitar] too."</p>
+            </div>
+        </div>
+
+        <!-- Comprehensive Table -->
+        <div class="section-title">
+            <span class="icon">📊</span> Quick Reference Table
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Examples</th>
+                        <th>Function</th>
+                        <th>Tag</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Conjunctions</strong></td>
+                        <td>and, but, or, because, although, if, when, so</td>
+                        <td>Join clauses & sentences</td>
+                        <td><span class="tag tag-conjunction">Connector</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pronouns</strong></td>
+                        <td>he, she, it, they, this, that, these, those</td>
+                        <td>Refer back to nouns</td>
+                        <td><span class="tag tag-pronoun">Reference</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transitions</strong></td>
+                        <td>however, therefore, firstly, furthermore, in conclusion</td>
+                        <td>Show logical relationships</td>
+                        <td><span class="tag tag-transition">Logical Link</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lexical</strong></td>
+                        <td>synonyms, antonyms, repetition, hyponyms</td>
+                        <td>Vocabulary-based cohesion</td>
+                        <td><span class="tag tag-lexical">Word Link</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Substitution</strong></td>
+                        <td>one, ones, do, so, not</td>
+                        <td>Replace to avoid repetition</td>
+                        <td><span class="tag tag-conjunction">Replacer</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ellipsis</strong></td>
+                        <td>(omission of understood words)</td>
+                        <td>Omit for brevity</td>
+                        <td><span class="tag tag-lexical">Omission</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Example Paragraph -->
+        <div class="section-title">
+            <span class="icon">📝</span> Cohesive Devices in Action
+        </div>
+        <div class="card highlight-blue" style="border-left:5px solid #2980b9;">
+            <h3>Read this paragraph and notice the cohesive devices:</h3>
+            <p style="line-height:2; font-size:1rem;">
+                <span style="background:#eaf4fb;padding:2px 6px;border-radius:4px;font-weight:600;">Last weekend</span>,
+                my family <strong>and</strong> I visited Bagamoyo.
+                <span style="background:#fef5e7;padding:2px 6px;border-radius:4px;font-weight:600;">It</span>
+                is a historic town on the coast of Tanzania.
+                <span style="background:#eafaf1;padding:2px 6px;border-radius:4px;font-weight:600;">Firstly</span>,
+                we toured the old slave market.
+                <span style="background:#eafaf1;padding:2px 6px;border-radius:4px;font-weight:600;">Then</span>,
+                we visited the Kaole ruins.
+                <span style="background:#eafaf1;padding:2px 6px;border-radius:4px;font-weight:600;">After that</span>,
+                we enjoyed fresh seafood at a local restaurant.
+                <span style="background:#fef5e7;padding:2px 6px;border-radius:4px;font-weight:600;">The food</span>
+                was delicious <strong>because</strong>
+                <span style="background:#fef5e7;padding:2px 6px;border-radius:4px;font-weight:600;">it</span>
+                was prepared with fresh ingredients.
+                <span style="background:#eafaf1;padding:2px 6px;border-radius:4px;font-weight:600;">Overall</span>,
+                <span style="background:#fef5e7;padding:2px 6px;border-radius:4px;font-weight:600;">it</span>
+                was an unforgettable trip
+                <strong>and</strong> we hope to return <strong>soon</strong>.
+            </p>
+            <p style="margin-top:12px; font-size:0.85rem; color:#5d6d7e;">
+                🔵 <strong>Blue highlights</strong> = Transition words | 🟠 <strong>Orange highlights</strong> = Pronouns & Reference | <strong>Bold words</strong> = Conjunctions
+            </p>
+        </div>
+
+        <!-- Practice Exercises -->
+        <div class="practice-section" id="practice">
+            <h2>✏️ Practice Exercises</h2>
+            <p class="instructions">Test your understanding of cohesive devices. Choose the correct word to fill each blank.</p>
+
+            <!-- Exercise 1 -->
+            <div class="exercise" id="ex1">
+                <p><strong>1.</strong> Maria wanted to go to the market, <span class="blank" id="blank1" data-answer="but">_________</span> she had no money.</p>
+                <div class="options-row" data-blank="blank1">
+                    <button class="option-btn" data-value="and">and</button>
+                    <button class="option-btn" data-value="but">but</button>
+                    <button class="option-btn" data-value="because">because</button>
+                    <button class="option-btn" data-value="so">so</button>
+                </div>
+                <p class="feedback" id="fb1"></p>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="exercise" id="ex2">
+                <p><strong>2.</strong> Juma is a hardworking student. <span class="blank" id="blank2" data-answer="Therefore">_________</span>, he passed all his exams.</p>
+                <div class="options-row" data-blank="blank2">
+                    <button class="option-btn" data-value="However">However</button>
+                    <button class="option-btn" data-value="Therefore">Therefore</button>
+                    <button class="option-btn" data-value="Although">Although</button>
+                    <button class="option-btn" data-value="Firstly">Firstly</button>
+                </div>
+                <p class="feedback" id="fb2"></p>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="exercise" id="ex3">
+                <p><strong>3.</strong> The teacher entered the classroom. <span class="blank" id="blank3" data-answer="She">_________</span> greeted the students warmly.</p>
+                <div class="options-row" data-blank="blank3">
+                    <button class="option-btn" data-value="He">He</button>
+                    <button class="option-btn" data-value="She">She</button>
+                    <button class="option-btn" data-value="It">It</button>
+                    <button class="option-btn" data-value="They">They</button>
+                </div>
+                <p class="feedback" id="fb3"></p>
+            </div>
+
+            <!-- Exercise 4 -->
+            <div class="exercise" id="ex4">
+                <p><strong>4.</strong> I love fruits <span class="blank" id="blank4" data-answer="such as">_________</span> mangoes, oranges, and pineapples.</p>
+                <div class="options-row" data-blank="blank4">
+                    <button class="option-btn" data-value="however">however</button>
+                    <button class="option-btn" data-value="such as">such as</button>
+                    <button class="option-btn" data-value="but">but</button>
+                    <button class="option-btn" data-value="therefore">therefore</button>
+                </div>
+                <p class="feedback" id="fb4"></p>
+            </div>
+
+            <!-- Exercise 5 -->
+            <div class="exercise" id="ex5">
+                <p><strong>5.</strong> The old man was tired. <span class="blank" id="blank5" data-answer="Nevertheless">_________</span>, he continued working in his farm.</p>
+                <div class="options-row" data-blank="blank5">
+                    <button class="option-btn" data-value="Nevertheless">Nevertheless</button>
+                    <button class="option-btn" data-value="As a result">As a result</button>
+                    <button class="option-btn" data-value="For example">For example</button>
+                    <button class="option-btn" data-value="In addition">In addition</button>
+                </div>
+                <p class="feedback" id="fb5"></p>
+            </div>
+
+            <!-- Exercise 6 -->
+            <div class="exercise" id="ex6">
+                <p><strong>6.</strong> I don't have a red pen. Can I borrow <span class="blank" id="blank6" data-answer="one">_________</span>?</p>
+                <div class="options-row" data-blank="blank6">
+                    <button class="option-btn" data-value="it">it</button>
+                    <button class="option-btn" data-value="one">one</button>
+                    <button class="option-btn" data-value="this">this</button>
+                    <button class="option-btn" data-value="them">them</button>
+                </div>
+                <p class="feedback" id="fb6"></p>
+            </div>
+
+            <!-- Buttons -->
+            <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <button class="btn btn-primary" onclick="checkAll()">✅ Check All Answers</button>
+                <button class="btn btn-reset" onclick="resetAll()">🔄 Reset Exercises</button>
+                <span id="scoreDisplay" style="margin-left:16px; font-weight:700; font-size:1.1rem; color:#1a5276;"></span>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>📚 <strong>Form Two English — Cohesive Devices</strong> | Based on the Tanzanian National Syllabus | 🇹🇿 Tanzania</p>
+        <p style="font-size:0.8rem;">Designed for classroom learning and self-study. All examples are contextualized for Tanzanian students.</p>
+    </footer>
+
+    <script>
+        // Track which blanks have been filled
+        const filledBlanks = {};
+        const correctAnswers = {};
+
+        // Initialize all blanks
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set up click handlers for all option buttons
+            const allOptionBtns = document.querySelectorAll('.option-btn');
+            allOptionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const optionsRow = this.parentElement;
+                    const blankId = optionsRow.getAttribute('data-blank');
+                    const blankEl = document.getElementById(blankId);
+                    const selectedValue = this.getAttribute('data-value');
+                    const correctAnswer = blankEl.getAttribute('data-answer');
+                    const exNum = blankId.replace('blank', '');
+                    const fbEl = document.getElementById('fb' + exNum);
+
+                    // Remove selected class from all buttons in this row
+                    const siblings = optionsRow.querySelectorAll('.option-btn');
+                    siblings.forEach(s => {
+                        s.classList.remove('selected', 'correct', 'incorrect');
+                    });
+
+                    // Mark this button as selected
+                    this.classList.add('selected');
+
+                    // Fill the blank
+                    blankEl.textContent = selectedValue;
+                    blankEl.classList.add('filled');
+                    blankEl.classList.remove('wrong');
+
+                    // Store the answer
+                    filledBlanks[blankId] = selectedValue;
+
+                    // Check if correct
+                    if (selectedValue === correctAnswer) {
+                        correctAnswers[blankId] = true;
+                        blankEl.classList.remove('wrong');
+                        fbEl.textContent = '✅ Correct! Well done.';
+                        fbEl.className = 'feedback correct-fb';
+                        this.classList.add('correct');
+                        this.classList.remove('incorrect');
+                    } else {
+                        correctAnswers[blankId] = false;
+                        blankEl.classList.add('wrong');
+                        fbEl.textContent =
+                            `❌ Not quite. The correct answer is "${correctAnswer}". Try to remember the function of this cohesive device.`;
+                        fbEl.className = 'feedback wrong-fb';
+                        this.classList.add('incorrect');
+                        this.classList.remove('correct');
+                    }
+
+                    updateScore();
+                });
+            });
+
+            // Allow clicking on blank to reset it
+            document.querySelectorAll('.blank').forEach(blank => {
+                blank.addEventListener('click', function() {
+                    const blankId = this.id;
+                    const exNum = blankId.replace('blank', '');
+                    const fbEl = document.getElementById('fb' + exNum);
+                    const optionsRow = document.querySelector(`.options-row[data-blank="${blankId}"]`);
+
+                    // Reset blank
+                    this.textContent = '_________';
+                    this.classList.remove('filled', 'wrong');
+                    delete filledBlanks[blankId];
+                    delete correctAnswers[blankId];
+                    fbEl.textContent = '';
+                    fbEl.className = 'feedback';
+
+                    // Reset buttons
+                    if (optionsRow) {
+                        const btns = optionsRow.querySelectorAll('.option-btn');
+                        btns.forEach(b => b.classList.remove('selected', 'correct', 'incorrect'));
+                    }
+
+                    updateScore();
+                });
+            });
+        });
+
+        function checkAll() {
+            const allBlanks = document.querySelectorAll('.blank');
+            let allFilled = true;
+
+            allBlanks.forEach(blank => {
+                const blankId = blank.id;
+                if (!filledBlanks[blankId]) {
+                    allFilled = false;
+                    // Highlight unfilled blanks
+                    blank.style.backgroundColor = '#fff3cd';
+                    setTimeout(() => {
+                        blank.style.backgroundColor = '';
+                    }, 1500);
+                }
+            });
+
+            if (!allFilled) {
+                alert('⚠️ Please fill in all the blanks before checking. Click on each blank to select an answer from the options below it.');
+                return;
+            }
+
+            // Re-check all
+            allBlanks.forEach(blank => {
+                const blankId = blank.id;
+                const exNum = blankId.replace('blank', '');
+                const fbEl = document.getElementById('fb' + exNum);
+                const selectedValue = filledBlanks[blankId];
+                const correctAnswer = blank.getAttribute('data-answer');
+                const optionsRow = document.querySelector(`.options-row[data-blank="${blankId}"]`);
+
+                if (selectedValue === correctAnswer) {
+                    correctAnswers[blankId] = true;
+                    blank.classList.remove('wrong');
+                    blank.classList.add('filled');
+                    fbEl.textContent = '✅ Correct!';
+                    fbEl.className = 'feedback correct-fb';
+                    if (optionsRow) {
+                        const btns = optionsRow.querySelectorAll('.option-btn');
+                        btns.forEach(b => {
+                            b.classList.remove('correct', 'incorrect');
+                            if (b.getAttribute('data-value') === correctAnswer) b.classList.add(
+                                'correct');
+                        });
+                    }
+                } else {
+                    correctAnswers[blankId] = false;
+                    blank.classList.add('wrong');
+                    blank.classList.add('filled');
+                    fbEl.textContent = `❌ The correct answer is "${correctAnswer}".`;
+                    fbEl.className = 'feedback wrong-fb';
+                    if (optionsRow) {
+                        const btns = optionsRow.querySelectorAll('.option-btn');
+                        btns.forEach(b => {
+                            b.classList.remove('correct', 'incorrect');
+                            if (b.getAttribute('data-value') === correctAnswer) b.classList.add(
+                                'correct');
+                            if (b.getAttribute('data-value') === selectedValue) b.classList.add(
+                                'incorrect');
+                        });
+                    }
+                }
+            });
+
+            updateScore();
+        }
+
+        function resetAll() {
+            document.querySelectorAll('.blank').forEach(blank => {
+                blank.textContent = '_________';
+                blank.classList.remove('filled', 'wrong');
+                blank.style.backgroundColor = '';
+            });
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'incorrect');
+            });
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.textContent = '';
+                fb.className = 'feedback';
+            });
+            // Clear tracking objects
+            for (let key in filledBlanks) delete filledBlanks[key];
+            for (let key in correctAnswers) delete correctAnswers[key];
+            document.getElementById('scoreDisplay').textContent = '';
+        }
+
+        function updateScore() {
+            const totalBlanks = document.querySelectorAll('.blank').length;
+            const filledCount = Object.keys(filledBlanks).length;
+            const correctCount = Object.values(correctAnswers).filter(v => v === true).length;
+
+            if (filledCount === totalBlanks && filledCount > 0) {
+                const percentage = Math.round((correctCount / totalBlanks) * 100);
+                let emoji = '🌟';
+                if (percentage >= 80) emoji = '🎉';
+                else if (percentage >= 60) emoji = '👍';
+                else if (percentage >= 40) emoji = '📖';
+                else emoji = '💪';
+
+                document.getElementById('scoreDisplay').textContent =
+                    `${emoji} Score: ${correctCount}/${totalBlanks} (${percentage}%)`;
+            } else if (filledCount > 0) {
+                document.getElementById('scoreDisplay').textContent =
+                    `📝 ${filledCount}/${totalBlanks} blanks filled — ${correctCount} correct so far`;
+            } else {
+                document.getElementById('scoreDisplay').textContent = '';
+            }
+        }
+    </script>
+</body>
+</html>
